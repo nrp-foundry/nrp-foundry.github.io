@@ -1,0 +1,8 @@
+[package]
+name = "nrp-foundry-site"
+version = "0.1.0"
+edition = "2024"
+description = "Builds the NRP Foundry website into ../docs: plain HTML and CSS, no dependencies."
+publish = false
+
+[dependencies]

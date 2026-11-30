@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ogg_nrp — NRP Foundry</title>
+<meta name="description" content="The Ogg container in pure, safe Rust, byte for byte as libogg. A native Rust port of libogg 1.3.5.">
+<meta name="theme-color" content="#0e0c0b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NRP Foundry">
+<meta property="og:title" content="ogg_nrp — NRP Foundry">
+<meta property="og:description" content="The Ogg container in pure, safe Rust, byte for byte as libogg. A native Rust port of libogg 1.3.5.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Fira+Mono:wght@400;500&family=Fira+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>try{var t=localStorage.getItem("nrp-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="NRP Foundry home"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="hd-m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe08a"/><stop offset=".45" stop-color="#ffc832"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient><linearGradient id="hd-r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc832"/><stop offset="1" stop-color="#d9381e"/></linearGradient></defs><circle cx="24" cy="24" r="20.5" fill="none" stroke="url(#hd-r)" stroke-width="4.2" stroke-dasharray="3.9 2.85"/><circle cx="24" cy="24" r="16.6" fill="#15120f"/><path d="M13.5 15.5h21l-2.6 15.2c-.3 1.9-1.9 3.3-3.8 3.3h-8.2c-1.9 0-3.5-1.4-3.8-3.3z" fill="#2c241e" stroke="#5c4a3d" stroke-width="1.2"/><rect x="12.4" y="13.4" width="23.2" height="4.6" rx="2.3" fill="url(#hd-m)"/><path d="M20 22.5h8M21 26.5h6" stroke="#5c4a3d" stroke-width="1.4" stroke-linecap="round"/></svg><span class="brand-name">NRP <span>Foundry</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../../#crates"><span class="nav-text">Crates</span></a>
+      <a href="../../#why"><span class="nav-text">Why</span></a>
+      <a href="../../#method"><span class="nav-text">How it's checked</span></a>
+      <a href="https://github.com/nrp-foundry" aria-label="NRP Foundry on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="crate-hero"><div class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../">NRP Foundry</a> / <a href="../../#audio-video">Audio & video</a> / ogg_nrp</nav>
+  <div class="crate-title"><h1>ogg_nrp</h1><span class="version">v0.3.0</span></div>
+  <p class="crate-tagline">The Ogg container in pure, safe Rust, byte for byte as libogg.</p>
+  <ul class="chips"><li class="chip chip-hot">port of libogg 1.3.5</li><li class="chip">BSD-3-Clause</li><li class="chip">no_std</li><li class="chip">forbid(unsafe_code)</li></ul>
+</div></div>
+<div class="wrap crate-layout">
+<nav class="crate-nav" aria-label="Crates"><details open><summary>All crates</summary><h2>Compression</h2><ul><li><a href="../../crates/libdeflate_nrp/">libdeflate_nrp</a></li><li><a href="../../crates/miniz_nrp/">miniz_nrp</a></li><li><a href="../../crates/zstd_nrp/">zstd_nrp</a></li><li><a href="../../crates/zfp_nrp/">zfp_nrp</a></li></ul><h2>Images & textures</h2><ul><li><a href="../../crates/stb_image_nrp/">stb_image_nrp</a></li><li><a href="../../crates/stb_image_write_nrp/">stb_image_write_nrp</a></li><li><a href="../../crates/tinyexr_nrp/">tinyexr_nrp</a></li><li><a href="../../crates/openexr_nrp/">openexr_nrp</a></li><li><a href="../../crates/rustbcx/">rustbcx</a></li></ul><h2>Audio & video</h2><ul><li><a href="../../crates/ogg_nrp/" aria-current="page">ogg_nrp</a></li><li><a href="../../crates/rustb-vorbis/">rustb-vorbis</a></li><li><a href="../../crates/theora_nrp/">theora_nrp</a></li><li><a href="../../crates/opal_nrp/">opal_nrp</a></li></ul></details></nav><article class="doc"><section id="overview" aria-labelledby="overview-h"><h2 id="overview-h"><a class="anchor" href="#overview" aria-label="Link to this section">§</a>Overview</h2><p>ogg_nrp is a native Rust port of <a href="https://github.com/xiph/ogg">libogg</a> 1.3.5, the container of Vorbis, Theora, Opus and FLAC streams. It finds the pages in a file and gives each stream&#39;s packets, puts packets into pages, multiplexes and demultiplexes multi-stream files, seeks by granule position, and has the bit packers a codec reads and writes its packets with.</p><p><a href="../theora_nrp/">theora_nrp</a> reads its packets with it, and <a href="../rustb-vorbis/">rustb-vorbis</a> can.</p><div class="versus" role="group" aria-label="The original and the port">
+  <div class="them"><h3>The original</h3><p class="what">libogg <span style="color:var(--text-muted)">1.3.5</span></p><dl><dt>By</dt><dd>Xiph.Org Foundation</dd><dt>Language</dt><dd>C</dd><dt>To build it</dt><dd>A C compiler</dd><dt>Memory safety</dt><dd>Up to the code</dd></dl></div>
+  <div class="us"><h3>The port</h3><p class="what">ogg_nrp <span style="color:var(--text-muted)">0.3.0</span></p><dl><dt>By</dt><dd>NRP Foundry</dd><dt>Language</dt><dd>Rust, <code>#![no_std]</code> + <code>alloc</code></dd><dt>To build it</dt><dd><code>cargo</code>, with no build script</dd><dt>Memory safety</dt><dd><code>#![forbid(unsafe_code)]</code></dd></dl></div>
+</div></section><section id="highlights" aria-labelledby="highlights-h"><h2 id="highlights-h"><a class="anchor" href="#highlights" aria-label="Link to this section">§</a>Highlights</h2><ul class="highlights"><li><strong>Byte-for-byte output</strong>Every page, packet and return value matches libogg&#39;s, in both directions, damaged input included.</li><li><strong>Everything libogg has, and more</strong><code>SyncState</code>, <code>StreamState</code> and the bit packers, plus <code>OggMuxer</code>, <code>OggDemuxer</code> and binary-search seeking by granule.</li><li><strong>libogg&#39;s names</strong>The functions keep their names without the <code>ogg_</code> prefix, as methods, and return what libogg returns, so its documentation reads for this crate too.</li><li><strong>Zero dependencies, <code>#![no_std]</code> ready</strong>Framing, bit packing, muxing and demuxing work in <code>no_std</code> + <code>alloc</code>.</li></ul></section><section id="installation" aria-labelledby="installation-h"><h2 id="installation-h"><a class="anchor" href="#installation" aria-label="Link to this section">§</a>Installation</h2><p>Add it with Cargo:</p><div class="code-label"><span>Shell</span></div><pre><code>cargo add ogg_nrp</code></pre><p>or to <code>Cargo.toml</code>:</p><div class="code-label"><span>TOML</span></div><pre><code><span class="tok-kw">[dependencies]</span>
+<span class="tok-ty">ogg_nrp</span> = <span class="tok-str">&quot;0.3&quot;</span></code></pre><p>To build for <code>#![no_std]</code> with <code>alloc</code>, turn the default features off: <code>default-features = false</code>.</p><h3>Cargo features</h3><div class="table-wrap"><table><thead><tr><th scope="col">Feature</th><th scope="col">Default</th><th scope="col">What it adds</th></tr></thead><tbody><tr><th scope="row"><code>std</code></th><td>Yes</td><td>The <code>seek</code> module and <code>std::io</code> helpers. Turn off for <code>#![no_std]</code> + <code>alloc</code>.</td></tr></tbody></table></div><p>It has no dependencies.</p><h3>Used by</h3><ul class="dep-list"><li><a href="../../crates/rustb-vorbis/">rustb-vorbis</a></li><li><a href="../../crates/theora_nrp/">theora_nrp</a></li></ul></section><section id="quick-start" aria-labelledby="quick-start-h"><h2 id="quick-start-h"><a class="anchor" href="#quick-start" aria-label="Link to this section">§</a>Quick start</h2><h3>Pages to packets</h3><div class="code-label"><span>Rust</span></div><pre><code><span class="tok-kw">use</span> ogg_nrp::{<span class="tok-ty">StreamState</span>, <span class="tok-ty">SyncState</span>};
+
+<span class="tok-kw">fn</span> <span class="tok-fn">packets</span>(file: &amp;[u8]) -&gt; <span class="tok-ty">Vec</span>&lt;<span class="tok-ty">Vec</span>&lt;u8&gt;&gt; {
+    <span class="tok-kw">let</span> <span class="tok-kw">mut</span> sync = <span class="tok-ty">SyncState</span>::<span class="tok-fn">new</span>();
+    sync.<span class="tok-fn">write</span>(file);
+    <span class="tok-kw">let</span> <span class="tok-kw">mut</span> stream: <span class="tok-ty">Option</span>&lt;<span class="tok-ty">StreamState</span>&gt; = <span class="tok-kw">None</span>;
+    <span class="tok-kw">let</span> <span class="tok-kw">mut</span> found = <span class="tok-ty">Vec</span>::<span class="tok-fn">new</span>();
+    <span class="tok-kw">loop</span> {
+        <span class="tok-kw">let</span> (got, page) = sync.<span class="tok-fn">pageout</span>();
+        <span class="tok-kw">if</span> got == <span class="tok-num">0</span> {
+            <span class="tok-kw">break</span>; <span class="tok-com">// no more whole pages</span>
+        }
+        <span class="tok-kw">let</span> <span class="tok-kw">Some</span>(page) = page <span class="tok-kw">else</span> { <span class="tok-kw">continue</span> }; <span class="tok-com">// bytes skipped to the next page</span>
+        <span class="tok-kw">let</span> stream = stream.<span class="tok-fn">get_or_insert_with</span>(|| <span class="tok-ty">StreamState</span>::<span class="tok-fn">new</span>(page.<span class="tok-fn">serialno</span>()));
+        <span class="tok-kw">if</span> stream.<span class="tok-fn">pagein</span>(&amp;page) != <span class="tok-num">0</span> {
+            <span class="tok-kw">continue</span>; <span class="tok-com">// a page of another stream</span>
+        }
+        <span class="tok-kw">loop</span> {
+            <span class="tok-kw">match</span> stream.<span class="tok-fn">packetout</span>() {
+                (<span class="tok-num">0</span>, <span class="tok-kw">None</span>) =&gt; <span class="tok-kw">break</span>, <span class="tok-com">// no more whole packets on this page</span>
+                (<span class="tok-num">1</span>, <span class="tok-kw">Some</span>(packet)) =&gt; found.<span class="tok-fn">push</span>(packet.packet.<span class="tok-fn">to_vec</span>()),
+                _ =&gt; {} <span class="tok-com">// -1: a hole before the next packet; keep reading</span>
+            }
+        }
+    }
+    found
+}</code></pre><h3>Multiplex, seek, demultiplex</h3><div class="code-label"><span>Rust</span></div><pre><code><span class="tok-kw">use</span> ogg_nrp::{<span class="tok-ty">OggDemuxer</span>, <span class="tok-ty">OggMuxer</span>, <span class="tok-ty">OggSeeker</span>, <span class="tok-ty">Packet</span>};
+<span class="tok-kw">use</span> std::io::<span class="tok-ty">Cursor</span>;
+
+<span class="tok-kw">let</span> <span class="tok-kw">mut</span> muxer = <span class="tok-ty">OggMuxer</span>::<span class="tok-fn">new</span>();
+muxer.<span class="tok-fn">add_stream</span>(<span class="tok-num">1</span>).<span class="tok-fn">unwrap</span>(); <span class="tok-com">// video</span>
+muxer.<span class="tok-fn">add_stream</span>(<span class="tok-num">2</span>).<span class="tok-fn">unwrap</span>(); <span class="tok-com">// audio</span>
+muxer.<span class="tok-fn">submit_header_packet</span>(<span class="tok-num">1</span>, <span class="tok-str">b&quot;\x80theora-id&quot;</span>).<span class="tok-fn">unwrap</span>();
+muxer.<span class="tok-fn">submit_header_packet</span>(<span class="tok-num">2</span>, <span class="tok-str">b&quot;\x01vorbis-id&quot;</span>).<span class="tok-fn">unwrap</span>();
+muxer.<span class="tok-fn">flush_headers</span>();
+
+<span class="tok-kw">let</span> <span class="tok-kw">mut</span> v_pkt = <span class="tok-ty">Packet</span>::<span class="tok-fn">new</span>(<span class="tok-str">b&quot;video-frame-1&quot;</span>);
+v_pkt.granulepos = <span class="tok-num">1</span>;
+v_pkt.e_o_s = <span class="tok-num">1</span>;
+muxer.<span class="tok-fn">submit_packet</span>(<span class="tok-num">1</span>, &amp;v_pkt, <span class="tok-num">40_000</span>).<span class="tok-fn">unwrap</span>();
+
+<span class="tok-kw">let</span> <span class="tok-kw">mut</span> bytes = <span class="tok-ty">Vec</span>::<span class="tok-fn">new</span>();
+<span class="tok-kw">for</span> page <span class="tok-kw">in</span> muxer.<span class="tok-fn">finish</span>() {
+    page.<span class="tok-fn">write_to</span>(&amp;<span class="tok-kw">mut</span> bytes).<span class="tok-fn">unwrap</span>();
+}
+
+<span class="tok-com">// Bisect to a target timestamp:</span>
+<span class="tok-kw">let</span> <span class="tok-kw">mut</span> seeker = <span class="tok-ty">OggSeeker</span>::<span class="tok-fn">new</span>(<span class="tok-ty">Cursor</span>::<span class="tok-fn">new</span>(&amp;bytes));
+<span class="tok-kw">let</span> hit = seeker
+    .<span class="tok-fn">bisect_to_granule</span>(<span class="tok-num">1</span>, <span class="tok-num">40_000</span>, |gp| (gp &gt;= <span class="tok-num">0</span>).<span class="tok-fn">then_some</span>(gp <span class="tok-kw">as</span> u64 * <span class="tok-num">40_000</span>))
+    .<span class="tok-fn">unwrap</span>();
+<span class="tok-mac">assert_eq!</span>(hit.granulepos, <span class="tok-kw">Some</span>(<span class="tok-num">1</span>));
+
+<span class="tok-com">// And back into packets:</span>
+<span class="tok-kw">let</span> <span class="tok-kw">mut</span> demuxer = <span class="tok-ty">OggDemuxer</span>::<span class="tok-fn">new</span>();
+demuxer.<span class="tok-fn">write</span>(&amp;bytes);
+demuxer.<span class="tok-fn">mark_eof</span>();
+<span class="tok-kw">while</span> <span class="tok-kw">let</span> <span class="tok-kw">Some</span>((serial, packet)) = demuxer.<span class="tok-fn">next_packet</span>() {
+    <span class="tok-kw">let</span> _ = (serial, packet);
+}</code></pre></section><section id="compared-with-libogg" aria-labelledby="compared-with-libogg-h"><h2 id="compared-with-libogg-h"><a class="anchor" href="#compared-with-libogg" aria-label="Link to this section">§</a>Compared with libogg</h2><div class="callout"><p><strong>Matches libogg:</strong> Every page, packet and return value, in both directions, damaged input included.</p></div><h3>Where it differs</h3><ul><li><strong>Borrowed, not pointed to.</strong> A page or packet the C library returns as pointers into its buffers is a pair of slices borrowed from the state, good until the next call, and the compiler holds you to it.</li><li><strong>Nothing to free.</strong> <code>ogg_stream_destroy</code>, <code>ogg_sync_destroy</code> and <code>ogg_packet_clear</code> have no counterpart; <code>clear</code> still leaves a state that refuses every call, as in C.</li><li><strong>A page number is never negative</strong> (the C library&#39;s <code>long</code> where it has 64 bits).</li><li><strong>Hand-built pages are checked.</strong> <code>StreamState::pagein</code> refuses a page whose lengths disagree with its segment table, where the C library would read past its end.</li><li><strong>Additions:</strong> <code>OggDemuxer</code>, <code>OggMuxer</code> and <code>seek</code> build on <code>SyncState</code> and <code>StreamState</code> without changing any low-level framing.</li></ul></section><section id="verification" aria-labelledby="verification-h"><h2 id="verification-h"><a class="anchor" href="#verification" aria-label="Link to this section">§</a>Verification</h2><p>ogg_nrp is checked against libogg itself: <code>compare/compare.sh</code> builds a C program against libogg 1.3.5 and runs it beside the same program written against the port. Both make the same input from each seed (the bit packers in both orders with values of every width, packets of every awkward size, damaged and truncated pages) and everything they give back is compared byte for byte.</p></section><section id="scope" aria-labelledby="scope-h"><h2 id="scope-h"><a class="anchor" href="#scope" aria-label="Link to this section">§</a>Scope</h2><ul><li>Everything in libogg: sync, stream and page state, packets, and the LSB- and MSB-first bit packers, plus multiplexing, demultiplexing and seeking.</li></ul></section><section id="licence" aria-labelledby="licence-h"><h2 id="licence-h"><a class="anchor" href="#licence" aria-label="Link to this section">§</a>Licence</h2><p>BSD-3-Clause, as libogg is. Its <a href="https://github.com/nrp-foundry/ogg_nrp/blob/main/LICENSE"><code>LICENSE</code></a> keeps the original's copyright notices.</p><p>Bug reports are welcome, above all anything the crate does differently from libogg: that is the kind of bug these ports exist to rule out. <a href="https://github.com/nrp-foundry/ogg_nrp/issues">Open an issue</a>.</p></section><nav class="pager" aria-label="More crates"><a href="../../crates/rustbcx/"><span>Previous</span><b>rustbcx</b></a><a class="next" href="../../crates/rustb-vorbis/"><span>Next</span><b>rustb-vorbis</b></a></nav></article><aside class="aside" aria-label="About ogg_nrp">
+  <div class="panel"><h2>Metadata</h2><dl class="meta">
+    <dt>Version</dt><dd>0.3.0</dd><dt>Licence</dt><dd>BSD-3-Clause</dd><dt>Rust</dt><dd>1.100 or later</dd><dt>Ports</dt><dd><a href="https://github.com/xiph/ogg">libogg</a> 1.3.5</dd>
+  </dl></div>
+  <div class="panel install"><h2>Install</h2>
+    <p>Run in your project's folder:</p>
+    <div class="copyline"><code>cargo add ogg_nrp</code><button class="copy-btn" type="button" hidden>Copy</button></div>
+    <p>Or add to <code>Cargo.toml</code>:</p>
+    <div class="copyline"><code>ogg_nrp = "0.3"</code><button class="copy-btn" type="button" hidden>Copy</button></div>
+  </div>
+  <div class="panel"><h2>Links</h2><ul class="link-list">
+    <li><a href="https://docs.rs/ogg_nrp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5Z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3"/></svg>API documentation</a></li>
+    <li><a href="https://crates.io/crates/ogg_nrp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20.5 7.4v9.2L12 21.2 3.5 16.6V7.4Z"/><path d="M3.5 7.4 12 12l8.5-4.6M12 12v9.2"/></svg>crates.io</a></li>
+    <li><a href="https://github.com/nrp-foundry/ogg_nrp"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>Repository</a></li>
+<li><a href="https://github.com/nrp-foundry/ogg_nrp/blob/main/docs/guide.md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h8.5L19 7.3v13.9H6Z"/><path d="M14 2.8v5h5M9 12.5h7M9 16h7"/></svg>Guide</a></li><li><a href="https://github.com/nrp-foundry/ogg_nrp/blob/main/docs/verification.md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h8.5L19 7.3v13.9H6Z"/><path d="M14 2.8v5h5M9 12.5h7M9 16h7"/></svg>Verification</a></li><li><a href="https://github.com/xiph/ogg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7 4 12l5 5M15 7l5 5-5 5"/></svg>The original: libogg</a></li></ul></div><nav class="panel toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#overview">Overview</a></li><li><a href="#highlights">Highlights</a></li><li><a href="#installation">Installation</a></li><li><a href="#quick-start">Quick start</a></li><li><a href="#compared-with-libogg">Compared with libogg</a></li><li><a href="#verification">Verification</a></li><li><a href="#scope">Scope</a></li><li><a href="#licence">Licence</a></li></ol></nav></aside></div></main><footer class="site-footer">
+  <div class="wrap">
+    <div class="about">
+      <a class="brand" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ft-m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe08a"/><stop offset=".45" stop-color="#ffc832"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient><linearGradient id="ft-r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc832"/><stop offset="1" stop-color="#d9381e"/></linearGradient></defs><circle cx="24" cy="24" r="20.5" fill="none" stroke="url(#ft-r)" stroke-width="4.2" stroke-dasharray="3.9 2.85"/><circle cx="24" cy="24" r="16.6" fill="#15120f"/><path d="M13.5 15.5h21l-2.6 15.2c-.3 1.9-1.9 3.3-3.8 3.3h-8.2c-1.9 0-3.5-1.4-3.8-3.3z" fill="#2c241e" stroke="#5c4a3d" stroke-width="1.2"/><rect x="12.4" y="13.4" width="23.2" height="4.6" rx="2.3" fill="url(#ft-m)"/><path d="M20 22.5h8M21 26.5h6" stroke="#5c4a3d" stroke-width="1.4" stroke-linecap="round"/></svg><span class="brand-name">NRP <span>Foundry</span></span></a>
+      <p>Native Rust ports of the C libraries software is built on: the same output as the originals, in safe Rust. Each crate keeps its original's licence and copyright notices.</p>
+      <p style="margin-top:12px"><a href="https://github.com/nrp-foundry">github.com/nrp-foundry</a></p>
+    </div>
+    <div><h2>Compression</h2><ul><li><a href="../../crates/libdeflate_nrp/">libdeflate_nrp</a></li><li><a href="../../crates/miniz_nrp/">miniz_nrp</a></li><li><a href="../../crates/zstd_nrp/">zstd_nrp</a></li><li><a href="../../crates/zfp_nrp/">zfp_nrp</a></li></ul></div><div><h2>Images & textures</h2><ul><li><a href="../../crates/stb_image_nrp/">stb_image_nrp</a></li><li><a href="../../crates/stb_image_write_nrp/">stb_image_write_nrp</a></li><li><a href="../../crates/tinyexr_nrp/">tinyexr_nrp</a></li><li><a href="../../crates/openexr_nrp/">openexr_nrp</a></li><li><a href="../../crates/rustbcx/">rustbcx</a></li></ul></div><div><h2>Audio & video</h2><ul><li><a href="../../crates/ogg_nrp/">ogg_nrp</a></li><li><a href="../../crates/rustb-vorbis/">rustb-vorbis</a></li><li><a href="../../crates/theora_nrp/">theora_nrp</a></li><li><a href="../../crates/opal_nrp/">opal_nrp</a></li></ul></div>
+  </div>
+</footer>
+</body>
+</html>

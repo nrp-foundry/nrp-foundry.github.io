@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NRP Foundry: native Rust ports of C libraries</title>
+<meta name="description" content="Native Rust ports of libdeflate, miniz, zstd, zfp, stb_image, tinyexr, OpenEXR, libogg, stb_vorbis, libtheora and more: bit-identical to the originals, in safe Rust.">
+<meta name="theme-color" content="#0e0c0b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NRP Foundry">
+<meta property="og:title" content="NRP Foundry: native Rust ports of C libraries">
+<meta property="og:description" content="Native Rust ports of libdeflate, miniz, zstd, zfp, stb_image, tinyexr, OpenEXR, libogg, stb_vorbis, libtheora and more: bit-identical to the originals, in safe Rust.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Fira+Mono:wght@400;500&family=Fira+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem("nrp-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="" aria-label="NRP Foundry home"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="hd-m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe08a"/><stop offset=".45" stop-color="#ffc832"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient><linearGradient id="hd-r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc832"/><stop offset="1" stop-color="#d9381e"/></linearGradient></defs><circle cx="24" cy="24" r="20.5" fill="none" stroke="url(#hd-r)" stroke-width="4.2" stroke-dasharray="3.9 2.85"/><circle cx="24" cy="24" r="16.6" fill="#15120f"/><path d="M13.5 15.5h21l-2.6 15.2c-.3 1.9-1.9 3.3-3.8 3.3h-8.2c-1.9 0-3.5-1.4-3.8-3.3z" fill="#2c241e" stroke="#5c4a3d" stroke-width="1.2"/><rect x="12.4" y="13.4" width="23.2" height="4.6" rx="2.3" fill="url(#hd-m)"/><path d="M20 22.5h8M21 26.5h6" stroke="#5c4a3d" stroke-width="1.4" stroke-linecap="round"/></svg><span class="brand-name">NRP <span>Foundry</span></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#crates"><span class="nav-text">Crates</span></a>
+      <a href="#why"><span class="nav-text">Why</span></a>
+      <a href="#method"><span class="nav-text">How it's checked</span></a>
+      <a href="https://github.com/nrp-foundry" aria-label="NRP Foundry on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main id="main"><section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="stamp">Native Rust ports · <code>_nrp</code></span>
+      <h1>C libraries,<br><span class="hot">recast in Rust.</span></h1>
+      <p class="lede">NRP Foundry makes native Rust ports of the C libraries that games, tools and pipelines are built on. Each one produces the same bytes as its original, with no <code>unsafe</code>, no C compiler and no build script.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#crates">Browse the crates <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="https://github.com/nrp-foundry"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg> GitHub</a>
+      </div>
+    </div>
+    <svg class="ladle" viewBox="0 0 440 400" role="img" aria-label="A crucible pouring molten metal into an ingot mould">
+  <defs>
+    <linearGradient id="hero-molten" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#ffc832"/><stop offset=".75" stop-color="#ff7a1a"/><stop offset="1" stop-color="#d9381e"/></linearGradient>
+    <linearGradient id="hero-ingot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9381e"/><stop offset=".5" stop-color="#ffc832"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient>
+    <radialGradient id="hero-glow"><stop offset="0" stop-color="#ff9a3c" stop-opacity=".75"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="232" cy="196" r="160" fill="none" stroke="#ff7a1a" stroke-opacity=".12" stroke-width="22" stroke-dasharray="15 13"/>
+  <ellipse class="glow-pulse" cx="272" cy="318" rx="170" ry="44" fill="url(#hero-glow)"/>
+  <g transform="rotate(28 150 110)">
+    <path d="M70 60h160l-16 110c-2 12-11 20-23 20h-82c-12 0-21-8-23-20Z" fill="#2c241e" stroke="#5c4a3d" stroke-width="3"/>
+    <path d="M82 92h136M88 130h124" stroke="#3d322a" stroke-width="3" stroke-linecap="round"/>
+    <rect x="58" y="48" width="184" height="18" rx="7" fill="#3a3029" stroke="#5c4a3d" stroke-width="2"/>
+    <ellipse cx="150" cy="57" rx="84" ry="6" fill="url(#hero-ingot)"/>
+    <path d="M240 50l26-4-8 16z" fill="#3a3029" stroke="#5c4a3d" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="34" y="96" width="30" height="12" rx="5" fill="#3a3029"/>
+  </g>
+  <path class="pour-stream" d="M266 106c5 50 9 110 4 190h10c3-80-1-140-4-190z" fill="url(#hero-molten)"/>
+  <path d="M150 292h250l-22 62H172z" fill="#231e1a" stroke="#5c4a3d" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M160 294h230l-5 15H165z" fill="url(#hero-ingot)"/>
+  <text x="275" y="342" text-anchor="middle" font-family="Alfa Slab One, Georgia, serif" font-size="24" fill="#5c4a3d" letter-spacing="3">NRP</text>
+  <g fill="#ffc832"><circle cx="250" cy="280" r="2.6"/><circle cx="296" cy="272" r="2"/><circle cx="238" cy="266" r="1.6"/><circle cx="310" cy="284" r="1.8"/><circle cx="286" cy="258" r="1.4"/><circle cx="226" cy="284" r="1.4"/></g>
+</svg>
+  </div>
+  <ul class="stats">
+    <li><b>13</b><span>crates on crates.io</span></li>
+    <li><b>0</b><span>lines of <code>unsafe</code></span></li>
+    <li><b>0</b><span>C compilers needed</span></li>
+    <li><b>13/13</b><span>build for <code>#![no_std]</code></span></li>
+  </ul>
+</section>
+<section class="section" id="why"><div class="wrap">
+  <div class="section-head"><span class="stamp">Why recast</span><h2>The output you trust, without the C</h2>
+  <p>Moving a project to Rust should not change a single pixel, sample or byte it produces. These ports are checked against their originals until it does not.</p></div>
+  <div class="pillars"><article class="pillar"><svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="6" width="13" height="28" rx="2"/><rect x="23" y="6" width="13" height="28" rx="2"/><path d="M8 13h5M8 18h5M8 23h5M27 13h5M27 18h5M27 23h5"/></svg><h3>Bit-identical</h3><p>Each port follows its original function by function, keeping its arithmetic in the same order, so files, frames and samples come out the same as the C makes them, and damaged input fails with the same reason.</p></article><article class="pillar"><svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 4 33 9v10c0 8.5-5.6 14.4-13 17-7.4-2.6-13-8.5-13-17V9Z"/><path d="m14 20 4.5 4.5L27 16"/></svg><h3>Safe, with nothing to install</h3><p>Every crate is <code>#![forbid(unsafe_code)]</code> Rust: no C toolchain, no build script, no system libraries. Most have no dependencies at all, and all of them build for <code>#![no_std]</code>, embedded and WebAssembly.</p></article><article class="pillar"><svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 28a14 14 0 1 1 28 0"/><path d="m20 28 7-9"/><circle cx="20" cy="28" r="2.2" fill="currentColor"/></svg><h3>Fast, often faster</h3><p>Safe Rust does not have to be slow. rustb-vorbis decodes in 9 to 18% less time than stb_vorbis's best C build, opal_nrp beats opal by a quarter, and theora_nrp beats libtheora's plain C by 30%.</p></article></div></div></section><section class="section section-alt" id="crates"><div class="wrap">
+  <div class="section-head"><span class="stamp">The crates</span><h2>Thirteen castings</h2>
+  <p>Each crate is a port of one library, named for it with an <code>_nrp</code> suffix: native Rust port.</p></div>
+  <ul class="jump"><li><a href="#compression">Compression</a></li><li><a href="#images">Images & textures</a></li><li><a href="#audio-video">Audio & video</a></li></ul><div class="category" id="compression"><div class="category-head"><h3>Compression</h3><p>DEFLATE, zlib, gzip, .zip, Zstandard and ZFP.</p></div><div class="cards"><article class="card">
+  <div class="card-top"><h4><a href="crates/libdeflate_nrp/">libdeflate_nrp</a></h4><span class="version">v0.4</span></div>
+  <p class="port">Port of <b>libdeflate</b> 1.26</p>
+  <p class="desc">DEFLATE, zlib and gzip, bit-identical to libdeflate at levels 0 and 2–9, with near-optimal levels 10–12.</p>
+  <ul class="chips"><li class="chip">MIT</li><li class="chip chip-hot">no_std</li></ul>
+  <div class="card-links"><a href="https://docs.rs/libdeflate_nrp">Docs</a><a href="https://crates.io/crates/libdeflate_nrp">crates.io</a><a href="https://github.com/nrp-foundry/libdeflate_nrp">GitHub</a></div>
+</article><article class="card">
+  <div class="card-top"><h4><a href="crates/miniz_nrp/">miniz_nrp</a></h4><span class="version">v0.4</span></div>
+  <p class="port">Port of <b>miniz</b> 3.1.0</p>
+  <p class="desc">zlib, gzip, raw DEFLATE and .zip archives, bit-identical to miniz at every level and option.</p>
+  <ul class="chips"><li class="chip">MIT</li><li class="chip chip-hot">no_std</li></ul>
+  <div class="card-links"><a href="https://docs.rs/miniz_nrp">Docs</a><a href="https://crates.io/crates/miniz_nrp">crates.io</a><a href="https://github.com/nrp-foundry/miniz_nrp">GitHub</a></div>
+</article><article class="card">
+  <div class="card-top"><h4><a href="crates/zstd_nrp/">zstd_nrp</a></h4><span class="version">v0.4</span></div>
+  <p class="port">Port of <b>zstd</b> 1.5.7</p>
+  <p class="desc">Zstandard frames bit-identical to zstd at every level, bounded-window streaming and dictionary training.</p>
+  <ul class="chips"><li class="chip">BSD-3-Clause OR GPL-2.0-only</li><li class="chip chip-hot">no_std</li></ul>
+  <div class="card-links"><a href="https://docs.rs/zstd_nrp">Docs</a><a href="https://crates.io/crates/zstd_nrp">crates.io</a><a href="https://github.com/nrp-foundry/zstd_nrp">GitHub</a></div>
+</article><article class="card">
+  <div class="card-top"><h4><a href="crates/zfp_nrp/">zfp_nrp</a></h4><span class="version">v0.4</span></div>
+  <p class="port">Port of <b>zfp</b> 1.0.1</p>
+  <p class="desc">ZFP for 1D–4D float and integer blocks and whole fields, bit-identical to zfp for 2D f32.</p>
+  <ul class="chips"><li class="chip">BSD-3-Clause</li><li class="chip chip-hot">no_std</li></ul>
+  <div class="card-links"><a href="https://docs.rs/zfp_nrp">Docs</a><a href="https://crates.io/crates/zfp_nrp">crates.io</a><a href="https://github.com/nrp-foundry/zfp_nrp">GitHub</a></div>
+</article></div></div><div class="category" id="images"><div class="category-head"><h3>Images & textures</h3><p>Image files, OpenEXR and GPU block compression.</p></div><div class="cards"><article class="card">
+  <div class="card-top"><h4><a href="crates/stb_image_nrp/">stb_image_nrp</a></h4><span class="version">v0.4</span></div>
+  <p class="port">Port of <b>stb_image.h</b> 2.32</p>
+  <p class="desc">PNG, BMP, JPEG, GIF, TGA, PSD, PNM, HDR and PIC readers: the same pixels and refusals as stb_image.h.</p>
+  <ul class="chips"><li class="chip">MIT OR Unlicense</li><li class="chip chip-hot">no_std</li></ul>
+  <div class="card-links"><a href="https://docs.rs/stb_image_nrp">Docs</a><a href="https://crates.io/crates/stb_image_nrp">crates.io</a><a href="https://github.com/nrp-foundry/stb_image_nrp">GitHub</a></div>
+</article><article class="card">
+  <div class="card-top"><h4><a href="crates/stb_image_write_nrp/">stb_image_write_nrp</a></h4><span class="version">v0.4</span></div>
+  <p class="port">Port of <b>stb_image_write.h</b> 1.18</p>
+  <p class="desc">All five stb_image_write.h writers, byte for byte, plus a 16-bit PNG writer.</p>
+  <ul class="chips"><li class="chip">MIT OR Unlicense</li><li class="chip chip-hot">no_std</li></ul>
+  <div class="card-links"><a href="https://docs.rs/stb_image_write_nrp">Docs</a><a href="https://crates.io/crates/stb_image_write_nrp">crates.io</a><a href="https://github.com/nrp-foundry/stb_image_write_nrp">GitHub</a></div>
+</article><article class="card">
+  <div class="card-top"><h4><a href="crates/tinyexr_nrp/">tinyexr_nrp</a></h4><span class="version">v0.5</span></div>
+  <p class="port">Port of <b>tinyexr</b> 3.4.0</p>
+  <p class="desc">OpenEXR files byte for byte as tinyexr writes them, every compression including DWAA, DWAB and ZFP.</p>
+  <ul class="chips"><li class="chip">BSD-3-Clause</li><li class="chip chip-hot">no_std</li></ul>
+  <div class="card-links"><a href="https://docs.rs/tinyexr_nrp">Docs</a><a href="https://crates.io/crates/tinyexr_nrp">crates.io</a><a href="https://github.com/nrp-foundry/tinyexr_nrp">GitHub</a></div>
+</article><article class="card">
+  <div class="card-top"><h4><a href="crates/openexr_nrp/">openexr_nrp</a></h4><span class="version">v0.4</span></div>
+  <p class="port">Port of <b>OpenEXRCore</b> 3.5.4</p>
+  <p class="desc">DWAA, DWAB and OpenEXRCore&#39;s half, RLE, ZIP and Huffman codecs, identical on every processor.</p>
+  <ul class="chips"><li class="chip">BSD-3-Clause</li><li class="chip chip-hot">no_std</li></ul>
+  <div class="card-links"><a href="https://docs.rs/openexr_nrp">Docs</a><a href="https://crates.io/crates/openexr_nrp">crates.io</a><a href="https://github.com/nrp-foundry/openexr_nrp">GitHub</a></div>
+</article><article class="card card-wide">
+  <div class="card-top"><h4><a href="crates/rustbcx/">rustbcx</a></h4><span class="version">v0.9</span></div>
+  <p class="port">Port of <b>bc7enc_rdo</b> and related encoders</p>
+  <p class="desc">BC1–BC7 and BC6H texture compression, bit-identical to bc7enc_rdo and friends, to .dds, .ktx and .ktx2.</p>
+  <ul class="chips"><li class="chip">Apache-2.0</li><li class="chip chip-hot">no_std</li></ul>
+  <div class="card-links"><a href="https://docs.rs/rustbcx">Docs</a><a href="https://crates.io/crates/rustbcx">crates.io</a><a href="https://github.com/nrp-foundry/rustbcx">GitHub</a></div>
+</article></div></div><div class="category" id="audio-video"><div class="category-head"><h3>Audio & video</h3><p>Ogg, Vorbis, Theora and the OPL3 FM chip.</p></div><div class="cards"><article class="card">
+  <div class="card-top"><h4><a href="crates/ogg_nrp/">ogg_nrp</a></h4><span class="version">v0.3</span></div>
+  <p class="port">Port of <b>libogg</b> 1.3.5</p>
+  <p class="desc">Ogg pages, packets and bit packers byte for byte as libogg, with multiplexing and seeking.</p>
+  <ul class="chips"><li class="chip">BSD-3-Clause</li><li class="chip chip-hot">no_std</li></ul>
+  <div class="card-links"><a href="https://docs.rs/ogg_nrp">Docs</a><a href="https://crates.io/crates/ogg_nrp">crates.io</a><a href="https://github.com/nrp-foundry/ogg_nrp">GitHub</a></div>
+</article><article class="card">
+  <div class="card-top"><h4><a href="crates/rustb-vorbis/">rustb-vorbis</a></h4><span class="version">v0.3</span></div>
+  <p class="port">Port of <b>stb_vorbis</b> 1.22</p>
+  <p class="desc">Ogg Vorbis decoded sample for sample as stb_vorbis, 9 to 18% faster than its best C build.</p>
+  <ul class="chips"><li class="chip">MIT OR Unlicense</li><li class="chip chip-hot">no_std</li></ul>
+  <div class="card-links"><a href="https://docs.rs/rustb-vorbis">Docs</a><a href="https://crates.io/crates/rustb-vorbis">crates.io</a><a href="https://github.com/nrp-foundry/rustb-vorbis">GitHub</a></div>
+</article><article class="card">
+  <div class="card-top"><h4><a href="crates/theora_nrp/">theora_nrp</a></h4><span class="version">v0.3</span></div>
+  <p class="port">Port of <b>libtheora</b> 1.1.1 (libtheoradec)</p>
+  <p class="desc">Theora video picture for picture as libtheora, about 30% faster than its plain C, with .ogv playback and seeking.</p>
+  <ul class="chips"><li class="chip">BSD-3-Clause</li><li class="chip chip-hot">no_std</li></ul>
+  <div class="card-links"><a href="https://docs.rs/theora_nrp">Docs</a><a href="https://crates.io/crates/theora_nrp">crates.io</a><a href="https://github.com/nrp-foundry/theora_nrp">GitHub</a></div>
+</article><article class="card">
+  <div class="card-top"><h4><a href="crates/opal_nrp/">opal_nrp</a></h4><span class="version">v0.3</span></div>
+  <p class="port">Port of <b>opal</b> 3.0.0</p>
+  <p class="desc">The Yamaha OPL3 sample for sample as opal, with DRO, IMF, HSC, CMF, RAD and VGM players.</p>
+  <ul class="chips"><li class="chip">MIT</li><li class="chip chip-hot">no_std</li></ul>
+  <div class="card-links"><a href="https://docs.rs/opal_nrp">Docs</a><a href="https://crates.io/crates/opal_nrp">crates.io</a><a href="https://github.com/nrp-foundry/opal_nrp">GitHub</a></div>
+</article></div></div></div></section><section class="section" id="graph"><div class="wrap">
+  <div class="section-head"><span class="stamp">One foundry</span><h2>How they fit together</h2>
+  <p>The ports build on each other the way their originals do: tinyexr's ZIP is miniz's, OpenEXR's DWA is libdeflate's, and rustbcx reads every image the others can.</p></div>
+  <div class="graph-frame"><svg class="graph" viewBox="0 0 1000 500" role="img" aria-labelledby="graph-title"><title id="graph-title">Which NRP Foundry crates depend on which</title><text class="tier" x="12" y="22">FOUNDATIONS</text><text class="tier" x="273.3333333333333" y="22">FORMATS</text><text class="tier" x="534.6666666666666" y="22">FILES</text><text class="tier" x="796" y="22">TEXTURES</text><path class="edge opt" d="M206 92.2C238.66666666666666 92.2 238.66666666666666 158.5 271.3333333333333 158.5"/><path class="edge opt" d="M206 180.60000000000002C238.66666666666666 180.60000000000002 238.66666666666666 232.16666666666669 271.3333333333333 232.16666666666669"/><path class="edge opt" d="M206 92.2C238.66666666666666 92.2 238.66666666666666 232.16666666666669 271.3333333333333 232.16666666666669"/><path class="edge" d="M206 180.60000000000002C369.3333333333333 180.60000000000002 369.3333333333333 269 532.6666666666666 269"/><path class="edge" d="M467.3333333333333 84.83333333333334C500 84.83333333333334 500 269 532.6666666666666 269"/><path class="edge opt" d="M206 269C369.3333333333333 269 369.3333333333333 269 532.6666666666666 269"/><path class="edge" d="M206 92.2C238.66666666666666 92.2 238.66666666666666 84.83333333333334 271.3333333333333 84.83333333333334"/><path class="edge opt" d="M467.3333333333333 158.5C630.6666666666666 158.5 630.6666666666666 269 794 269"/><path class="edge opt" d="M467.3333333333333 232.16666666666669C630.6666666666666 232.16666666666669 630.6666666666666 269 794 269"/><path class="edge opt" d="M728.6666666666666 269C761.3333333333333 269 761.3333333333333 269 794 269"/><path class="edge opt" d="M206 180.60000000000002C500 180.60000000000002 500 269 794 269"/><path class="edge opt" d="M206 357.40000000000003C500 357.40000000000003 500 269 794 269"/><path class="edge opt" d="M206 445.8C238.66666666666666 445.8 238.66666666666666 453.1666666666667 271.3333333333333 453.1666666666667"/><path class="edge" d="M206 445.8C238.66666666666666 445.8 238.66666666666666 379.5 271.3333333333333 379.5"/><path class="edge opt" d="M206 180.60000000000002C238.66666666666666 180.60000000000002 238.66666666666666 305.8333333333333 271.3333333333333 305.8333333333333"/><a class="node" href="crates/libdeflate_nrp/"><rect x="10" y="66.2" width="196" height="52" rx="8"/><text x="24" y="88.2">libdeflate_nrp</text><text class="sub" x="24" y="105.2">libdeflate 1.26</text></a><a class="node" href="crates/miniz_nrp/"><rect x="10" y="154.60000000000002" width="196" height="52" rx="8"/><text x="24" y="176.60000000000002">miniz_nrp</text><text class="sub" x="24" y="193.60000000000002">miniz 3.1.0</text></a><a class="node" href="crates/zstd_nrp/"><rect x="10" y="331.40000000000003" width="196" height="52" rx="8"/><text x="24" y="353.40000000000003">zstd_nrp</text><text class="sub" x="24" y="370.40000000000003">zstd 1.5.7</text></a><a class="node" href="crates/zfp_nrp/"><rect x="10" y="243" width="196" height="52" rx="8"/><text x="24" y="265">zfp_nrp</text><text class="sub" x="24" y="282">zfp 1.0.1</text></a><a class="node" href="crates/stb_image_nrp/"><rect x="271.3333333333333" y="132.5" width="196" height="52" rx="8"/><text x="285.3333333333333" y="154.5">stb_image_nrp</text><text class="sub" x="285.3333333333333" y="171.5">stb_image.h 2.32</text></a><a class="node" href="crates/stb_image_write_nrp/"><rect x="271.3333333333333" y="206.16666666666669" width="196" height="52" rx="8"/><text x="285.3333333333333" y="228.16666666666669">stb_image_write_nrp</text><text class="sub" x="285.3333333333333" y="245.16666666666669">stb_image_write.h 1.18</text></a><a class="node" href="crates/tinyexr_nrp/"><rect x="532.6666666666666" y="243" width="196" height="52" rx="8"/><text x="546.6666666666666" y="265">tinyexr_nrp</text><text class="sub" x="546.6666666666666" y="282">tinyexr 3.4.0</text></a><a class="node" href="crates/openexr_nrp/"><rect x="271.3333333333333" y="58.833333333333336" width="196" height="52" rx="8"/><text x="285.3333333333333" y="80.83333333333334">openexr_nrp</text><text class="sub" x="285.3333333333333" y="97.83333333333334">OpenEXRCore 3.5.4</text></a><a class="node" href="crates/rustbcx/"><rect x="794" y="243" width="196" height="52" rx="8"/><text x="808" y="265">rustbcx</text><text class="sub" x="808" y="282">bc7enc_rdo </text></a><a class="node" href="crates/ogg_nrp/"><rect x="10" y="419.8" width="196" height="52" rx="8"/><text x="24" y="441.8">ogg_nrp</text><text class="sub" x="24" y="458.8">libogg 1.3.5</text></a><a class="node" href="crates/rustb-vorbis/"><rect x="271.3333333333333" y="427.1666666666667" width="196" height="52" rx="8"/><text x="285.3333333333333" y="449.1666666666667">rustb-vorbis</text><text class="sub" x="285.3333333333333" y="466.1666666666667">stb_vorbis 1.22</text></a><a class="node" href="crates/theora_nrp/"><rect x="271.3333333333333" y="353.5" width="196" height="52" rx="8"/><text x="285.3333333333333" y="375.5">theora_nrp</text><text class="sub" x="285.3333333333333" y="392.5">libtheora 1.1.1</text></a><a class="node" href="crates/opal_nrp/"><rect x="271.3333333333333" y="279.8333333333333" width="196" height="52" rx="8"/><text x="285.3333333333333" y="301.8333333333333">opal_nrp</text><text class="sub" x="285.3333333333333" y="318.8333333333333">opal 3.0.0</text></a></svg></div><div class="graph-legend"><span>needs</span><span class="opt">optional feature</span></div></div></section><section class="section section-alt" id="method"><div class="wrap">
+  <div class="section-head"><span class="stamp">How it's checked</span><h2>Proven against the originals</h2>
+  <p>"Bit-identical" is a claim each repository lets you check for yourself. Every one ships the harness that compares it with its original.</p></div>
+  <ol class="steps">
+    <li><h3>Ported, not reinvented</h3><p>The original is followed function by function. Floating-point operations keep their order, so the same input gives the same bits.</p></li>
+    <li><h3>Differential testing</h3><p><code>compare/compare.sh</code> builds the original C beside the port. Both generate the same data from each seed and print a running hash of everything they produce, and the hashes must agree.</p></li>
+    <li><h3>Damage on purpose</h3><p>Flipped bits, cut files, dropped blocks and hostile headers: the port must refuse them for the same reason, or decode them to the same result, without reading out of bounds.</p></li>
+    <li><h3>Fuzzed, pinned and built everywhere</h3><p><code>cargo fuzz</code> targets, golden outputs in <code>cargo test</code>, and CI that builds for <code>thumbv7em-none-eabihf</code> and <code>wasm32-unknown-unknown</code> on every push.</p></li>
+  </ol>
+</div></section></main><footer class="site-footer">
+  <div class="wrap">
+    <div class="about">
+      <a class="brand" href=""><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ft-m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe08a"/><stop offset=".45" stop-color="#ffc832"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient><linearGradient id="ft-r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc832"/><stop offset="1" stop-color="#d9381e"/></linearGradient></defs><circle cx="24" cy="24" r="20.5" fill="none" stroke="url(#ft-r)" stroke-width="4.2" stroke-dasharray="3.9 2.85"/><circle cx="24" cy="24" r="16.6" fill="#15120f"/><path d="M13.5 15.5h21l-2.6 15.2c-.3 1.9-1.9 3.3-3.8 3.3h-8.2c-1.9 0-3.5-1.4-3.8-3.3z" fill="#2c241e" stroke="#5c4a3d" stroke-width="1.2"/><rect x="12.4" y="13.4" width="23.2" height="4.6" rx="2.3" fill="url(#ft-m)"/><path d="M20 22.5h8M21 26.5h6" stroke="#5c4a3d" stroke-width="1.4" stroke-linecap="round"/></svg><span class="brand-name">NRP <span>Foundry</span></span></a>
+      <p>Native Rust ports of the C libraries software is built on: the same output as the originals, in safe Rust. Each crate keeps its original's licence and copyright notices.</p>
+      <p style="margin-top:12px"><a href="https://github.com/nrp-foundry">github.com/nrp-foundry</a></p>
+    </div>
+    <div><h2>Compression</h2><ul><li><a href="crates/libdeflate_nrp/">libdeflate_nrp</a></li><li><a href="crates/miniz_nrp/">miniz_nrp</a></li><li><a href="crates/zstd_nrp/">zstd_nrp</a></li><li><a href="crates/zfp_nrp/">zfp_nrp</a></li></ul></div><div><h2>Images & textures</h2><ul><li><a href="crates/stb_image_nrp/">stb_image_nrp</a></li><li><a href="crates/stb_image_write_nrp/">stb_image_write_nrp</a></li><li><a href="crates/tinyexr_nrp/">tinyexr_nrp</a></li><li><a href="crates/openexr_nrp/">openexr_nrp</a></li><li><a href="crates/rustbcx/">rustbcx</a></li></ul></div><div><h2>Audio & video</h2><ul><li><a href="crates/ogg_nrp/">ogg_nrp</a></li><li><a href="crates/rustb-vorbis/">rustb-vorbis</a></li><li><a href="crates/theora_nrp/">theora_nrp</a></li><li><a href="crates/opal_nrp/">opal_nrp</a></li></ul></div>
+  </div>
+</footer>
+</body>
+</html>
