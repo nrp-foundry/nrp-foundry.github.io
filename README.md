@@ -36,3 +36,16 @@ headings and interface (crates.io, rustdoc), Source Serif 4 for reading (rustdoc
 for code. The colour is the foundry's: cast iron and charcoal, lit by molten gold (Rust's own
 `#ffc832`) cooling through ember orange to slag red. The site follows the reader's light or
 dark preference, and remembers a choice made with the toggle.
+
+## Logo
+
+The logo is drawn in code in `generator/src/logo.rs`: a cast-iron cog around a pour of molten
+metal, with NRP cast across it. `cargo run -- brand` renders it, with headless Edge or Chrome,
+into [`brand/`](brand):
+
+| File | Use |
+|---|---|
+| `nrp-foundry-avatar.png` | 1024 × 1024 on a dark ground: the GitHub organisation's avatar |
+| `nrp-foundry-logo.png`, `nrp-foundry-logo.svg` | The logo on a transparent ground |
+| `nrp-foundry-mark.svg` | The small mark without letters, for favicons and the site's header |
+| `nrp-foundry-social.png` | 1200 × 630 link-preview card, served as `docs/assets/og.png` |
