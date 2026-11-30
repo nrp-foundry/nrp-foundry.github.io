@@ -4,7 +4,9 @@
 //! site works at an organisation's root (`https://nrp-foundry.github.io/`) or under a
 //! repository's path.
 
+mod brand;
 mod content;
+mod logo;
 mod render;
 
 use content::{CRATES, Category, Crate, Lang, Snippet, Table};
@@ -29,6 +31,9 @@ fn main() {
         fs::copy(here.join("assets").join(asset), out.join("assets").join(asset)).unwrap();
     }
     write(&out.join("assets/favicon.svg"), &mark("fav", true));
+    write(&out.join("assets/logo.svg"), &logo::full("logo", false));
+    // The social card is rendered by `cargo run -- brand` into brand/, and kept from there.
+    let _ = fs::copy(here.parent().unwrap().join("brand/nrp-foundry-social.png"), out.join("assets/og.png"));
     write(&out.join(".nojekyll"), "");
     write(&out.join("index.html"), &index_page());
     write(&out.join("404.html"), &not_found_page());
@@ -37,6 +42,9 @@ fn main() {
     }
     println!("Built {} pages into {}", CRATES.len() + 2, out.display());
 
+    if std::env::args().nth(1).as_deref() == Some("brand") {
+        brand::render(here, &out);
+    }
     if std::env::args().nth(1).as_deref() == Some("serve") {
         serve(&out);
     }
@@ -96,6 +104,11 @@ fn head(title: &str, description: &str, root: &str) -> String {
 <meta property="og:site_name" content="{SITE_NAME}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
+<meta property="og:image" content="https://nrp-foundry.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The NRP Foundry logo: a cast-iron cog around a pour of molten metal">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -168,12 +181,9 @@ fn footer(root: &str) -> String {
     )
 }
 
-/// The foundry mark: a crucible of molten metal inside a cog's ring of teeth.
+/// The small foundry mark: the logo's cog and pour, without letters.
 fn mark(id: &str, standalone: bool) -> String {
-    let ns = if standalone { r#" xmlns="http://www.w3.org/2000/svg""# } else { "" };
-    format!(
-        r##"<svg{ns} viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="{id}-m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe08a"/><stop offset=".45" stop-color="#ffc832"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient><linearGradient id="{id}-r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc832"/><stop offset="1" stop-color="#d9381e"/></linearGradient></defs><circle cx="24" cy="24" r="20.5" fill="none" stroke="url(#{id}-r)" stroke-width="4.2" stroke-dasharray="3.9 2.85"/><circle cx="24" cy="24" r="16.6" fill="#15120f"/><path d="M13.5 15.5h21l-2.6 15.2c-.3 1.9-1.9 3.3-3.8 3.3h-8.2c-1.9 0-3.5-1.4-3.8-3.3z" fill="#2c241e" stroke="#5c4a3d" stroke-width="1.2"/><rect x="12.4" y="13.4" width="23.2" height="4.6" rx="2.3" fill="url(#{id}-m)"/><path d="M20 22.5h8M21 26.5h6" stroke="#5c4a3d" stroke-width="1.4" stroke-linecap="round"/></svg>"##
-    )
+    logo::mark(id, standalone)
 }
 
 fn icon(name: &str) -> &'static str {

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"><defs>
+<linearGradient id="mark-iron" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#94806e"/><stop offset=".35" stop-color="#5e4e42"/><stop offset=".7" stop-color="#3a3029"/><stop offset="1" stop-color="#211c18"/></linearGradient>
+<radialGradient id="mark-bg" cx=".5" cy=".62" r=".62"><stop offset="0" stop-color="#4a1d0c"/><stop offset=".55" stop-color="#1f120c"/><stop offset="1" stop-color="#0e0c0b"/></radialGradient>
+<linearGradient id="mark-molten" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".3" stop-color="#ffc832"/><stop offset=".75" stop-color="#ff7a1a"/><stop offset="1" stop-color="#d9381e"/></linearGradient>
+<linearGradient id="mark-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#d9381e"/></linearGradient>
+<linearGradient id="mark-surface" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9381e"/><stop offset=".5" stop-color="#ffd86b"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient>
+<linearGradient id="mark-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf6ef"/><stop offset=".55" stop-color="#d9cfc4"/><stop offset="1" stop-color="#9c8d80"/></linearGradient>
+<radialGradient id="mark-heat" cx=".5" cy=".78" r=".75"><stop offset="0" stop-color="#ff7a1a" stop-opacity=".75"/><stop offset=".45" stop-color="#8a2a12" stop-opacity=".45"/><stop offset="1" stop-color="#15120f" stop-opacity="0"/></radialGradient>
+<clipPath id="mark-inside"><circle cx="256" cy="256" r="166"/></clipPath>
+<filter id="mark-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs><g clip-path="url(#mark-inside)">
+<circle cx="256" cy="256" r="166" fill="#15120f"/>
+<circle cx="256" cy="256" r="166" fill="url(#mark-heat)"/>
+<path d="M296 96c14 70 6 168-42 274h26c44-106 54-204 40-274z" fill="url(#mark-molten)" filter="url(#mark-glow)" opacity=".7"/>
+<path d="M300 96c13 70 5 168-40 272h16c42-104 50-202 38-272z" fill="url(#mark-molten)"/>
+<path d="M164 372h184c-4 50-44 64-92 64s-88-14-92-64z" fill="#2c241e" stroke="#5c4a3d" stroke-width="4" stroke-linejoin="round"/>
+<ellipse cx="256" cy="372" rx="92" ry="13" fill="url(#mark-surface)"/>
+<g fill="#ffc832"><circle cx="240" cy="352" r="3.5"/><circle cx="292" cy="344" r="3"/><circle cx="226" cy="338" r="2.2"/><circle cx="306" cy="358" r="2.6"/><circle cx="276" cy="330" r="2"/></g>
+</g><path d="M232.72 37.24L240.43 8.49A248 248 0 0 1 271.57 8.49L279.28 37.24A220 220 0 0 1 318.21 44.98L336.33 21.37A248 248 0 0 1 365.10 33.29L361.23 62.80A220 220 0 0 1 394.23 84.85L420.01 69.97A248 248 0 0 1 442.03 91.99L427.15 117.77A220 220 0 0 1 449.20 150.77L478.71 146.90A248 248 0 0 1 490.63 175.67L467.02 193.79A220 220 0 0 1 474.76 232.72L503.51 240.43A248 248 0 0 1 503.51 271.57L474.76 279.28A220 220 0 0 1 467.02 318.21L490.63 336.33A248 248 0 0 1 478.71 365.10L449.20 361.23A220 220 0 0 1 427.15 394.23L442.03 420.01A248 248 0 0 1 420.01 442.03L394.23 427.15A220 220 0 0 1 361.23 449.20L365.10 478.71A248 248 0 0 1 336.33 490.63L318.21 467.02A220 220 0 0 1 279.28 474.76L271.57 503.51A248 248 0 0 1 240.43 503.51L232.72 474.76A220 220 0 0 1 193.79 467.02L175.67 490.63A248 248 0 0 1 146.90 478.71L150.77 449.20A220 220 0 0 1 117.77 427.15L91.99 442.03A248 248 0 0 1 69.97 420.01L84.85 394.23A220 220 0 0 1 62.80 361.23L33.29 365.10A248 248 0 0 1 21.37 336.33L44.98 318.21A220 220 0 0 1 37.24 279.28L8.49 271.57A248 248 0 0 1 8.49 240.43L37.24 232.72A220 220 0 0 1 44.98 193.79L21.37 175.67A248 248 0 0 1 33.29 146.90L62.80 150.77A220 220 0 0 1 84.85 117.77L69.97 91.99A248 248 0 0 1 91.99 69.97L117.77 84.85A220 220 0 0 1 150.77 62.80L146.90 33.29A248 248 0 0 1 175.67 21.37L193.79 44.98A220 220 0 0 1 232.72 37.24ZM90.00 256.00a166 166 0 1 0 332 0a166 166 0 1 0 -332 0Z" fill="url(#mark-iron)" fill-rule="evenodd" stroke="#1a1512" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="256" cy="256" r="166" fill="none" stroke="url(#mark-rim)" stroke-width="10" filter="url(#mark-glow)" opacity=".85"/>
+<circle cx="256" cy="256" r="167" fill="none" stroke="url(#mark-rim)" stroke-width="4"/>
+<circle cx="256" cy="256" r="232" fill="none" stroke="#9c8470" stroke-opacity=".35" stroke-width="2"/></svg>
